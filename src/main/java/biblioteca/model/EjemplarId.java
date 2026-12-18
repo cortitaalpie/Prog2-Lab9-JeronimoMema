@@ -1,4 +1,4 @@
-package test;
+package biblioteca.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;

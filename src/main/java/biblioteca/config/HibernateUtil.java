@@ -1,4 +1,4 @@
-package test;
+package biblioteca.config;
 
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.Metadata;
@@ -10,10 +10,8 @@ public class HibernateUtil {
     private static final SessionFactory sessionFactory;
     static {
         try {
-            StandardServiceRegistry ssr = new
-                    StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
-            Metadata meta = new
-                    MetadataSources(ssr).getMetadataBuilder().build();
+            StandardServiceRegistry ssr = new StandardServiceRegistryBuilder().configure("hibernate.cfg.xml").build();
+            Metadata meta = new MetadataSources(ssr).getMetadataBuilder().build();
             sessionFactory = meta.getSessionFactoryBuilder().build();
         } catch (HibernateException ex) {
             System.err.println("Error al crear la conf de hibernate: " +
@@ -23,5 +21,10 @@ public class HibernateUtil {
     }
     public static SessionFactory getSessionFactory() {
         return sessionFactory;
+    }
+    public static void closeSession() {
+        if (sessionFactory != null) {
+            sessionFactory.close();
+        }
     }
 }

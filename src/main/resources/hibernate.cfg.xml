@@ -13,9 +13,9 @@
         <property name="hibernate.show_sql">true</property>
         <property name="format_sql">true</property>
         <property name="hibernate.hbm2ddl.auto">validate</property>
-        <mapping class="test.Libro"/>
-        <mapping class="test.Socio"/>
-        <mapping class="test.Ejemplar"/>
-        <mapping class="test.Prestamo"/>
+        <mapping class="biblioteca.model.Libro"/>
+        <mapping class="biblioteca.model.Socio"/>
+        <mapping class="biblioteca.model.Ejemplar"/>
+        <mapping class="biblioteca.model.Prestamo"/>
     </session-factory>
 </hibernate-configuration>
